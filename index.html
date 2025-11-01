@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Snout — Pet Platform</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="left">
+      <img src="assets/logo.jpg" alt="Snout Logo" class="logo-img" />
+    </div>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#marketplace">Marketplace</a></li>
+      <li><a href="#community">Community</a></li>
+      <li><a href="#dashboard">Dashboard</a></li>
+    </ul>
+    <div class="right">
+      <button id="openAddPet" class="btn primary">+ Add Pet</button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="home" class="hero">
+    <h1>Welcome to Snout</h1>
+    <p>Your one-stop platform for pet care and community.</p>
+    <a href="#services" class="btn">Explore Services</a>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="section">
+    <h2>Our Services</h2>
+    <div class="service-buttons">
+      <button class="service-btn" data-service="vets">Vet Appointments</button>
+      <button class="service-btn" data-service="groomers">Grooming</button>
+      <button class="service-btn" data-service="trainers">Training</button>
+    </div>
+
+    <div id="providers" class="providers"></div>
+  </section>
+
+  <!-- MARKETPLACE (placeholder) -->
+<section id="marketplace" class="marketplace">
+  <h2>Marketplace</h2>
+  <div class="marketplace-container" id="marketplaceContainer">
+    <!-- Marketplace items will appear here -->
+  </div>
+</section>
+
+
+  <!-- COMMUNITY (placeholder) -->
+<section id="community" class="community">
+  <h2>Community</h2>
+  <div class="community-container" id="communityContainer">
+    <!-- Posts will be loaded here -->
+  </div>
+</section>
+
+  <!-- DASHBOARD -->
+  <section id="dashboard" class="section">
+    <h2>Dashboard — My Pets</h2>
+    <div id="petsList" class="pets-grid"></div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>© 2025 Snout | All Rights Reserved</p>
+  </footer>
+
+  <!-- ADD PET MODAL -->
+  <div id="addPetModal" class="modal hidden">
+    <div class="modal-body">
+      <button id="closeModal" class="close">×</button>
+      <h3>Add a New Pet</h3>
+      <form id="addPetForm">
+        <label>
+          Pet Name
+          <input required name="name" type="text" placeholder="e.g. Moffin" />
+        </label>
+
+        <label>
+          Type
+          <select required name="type">
+            <option value="Dog">Dog</option>
+            <option value="Cat">Cat</option>
+            <option value="Other">Other</option>
+          </select>
+        </label>
+
+        <label>
+          Breed
+          <input name="breed" type="text" placeholder="Breed (optional)" />
+        </label>
+
+        <label>
+          Age (years)
+          <input name="age" type="number" min="0" step="0.1" placeholder="1.5" />
+        </label>
+
+        <label>
+          Gender
+          <select name="gender">
+            <option>Male</option>
+            <option>Female</option>
+          </select>
+        </label>
+
+        <label>
+          Vaccination Status
+          <select name="vaccinationStatus" required>
+            <option value="">Select status</option>
+            <option value="Up to date">Up to date</option>
+            <option value="Pending">Pending</option>
+            <option value="Due soon">Due soon</option>
+          </select>
+        </label>
+
+
+        <label>
+          Photo (optional)
+          <input name="photo" type="file" accept="image/*" />
+        </label>
+
+        <div class="form-actions">
+          <button type="submit" class="btn primary">Save Pet</button>
+          <button type="button" id="cancelBtn" class="btn">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
